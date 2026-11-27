@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kaamzo offers free online calculators, converters, PDF tools and everyday utilities. Simple, fast and free.">
+<meta name="theme-color" content="#101b32">
+<title>Kaamzo – Free Online Tools for Everyone</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#17243a;line-height:1.6}
+header{background:#101b32;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:850;letter-spacing:-1px;color:white}
+.logo span{color:#55d6be}
+nav a{color:#dce5f3;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{background:linear-gradient(135deg,#101b32,#19395b);color:white;text-align:center;padding:75px 20px 85px}
+.tag{display:inline-block;background:#174d51;color:#75ead5;border:1px solid #327d79;padding:6px 15px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin:22px auto 15px;max-width:800px;letter-spacing:-2px}
+.hero h1 span{color:#55d6be}
+.hero p{color:#d1dceb;font-size:17px;max-width:570px;margin:0 auto 28px}
+.search{display:flex;max-width:580px;margin:auto;background:white;padding:7px;border-radius:12px;box-shadow:0 12px 35px #0003}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px;color:#17243a}
+.search button{background:#20b99e;color:#092c30;border:0;border-radius:8px;padding:0 22px;font-weight:bold;cursor:pointer}
+main{max-width:1120px;margin:auto;padding:48px 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:12px}
+.section-head h2{font-size:27px;letter-spacing:-.7px}
+.section-head p{color:#758196;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.tool{background:white;border:1px solid #e7ebf2;border-radius:15px;padding:23px;text-decoration:none;color:#17243a;transition:.2s;box-shadow:0 3px 12px #182b4510}
+.tool:hover{transform:translateY(-4px);border-color:#55cbb5;box-shadow:0 12px 28px #182b4518}
+.tool .ico{font-size:27px;margin-bottom:10px}
+.tool h3{font-size:16px;margin-bottom:5px}
+.tool p{font-size:13px;color:#788397}
+.tool .go{display:block;color:#159b86;font-size:13px;font-weight:bold;margin-top:13px}
+.note{margin-top:42px;background:#e8f7f4;border:1px solid #ccece5;border-radius:15px;padding:26px;text-align:center}
+.note h2{font-size:22px;margin-bottom:7px}
+.note p{color:#536b70;font-size:14px}
+footer{background:#101b32;color:#c5d0df;text-align:center;padding:30px 15px;font-size:13px}
+footer strong{color:white;font-size:20px}
+footer a{color:#8ee5d5;text-decoration:none;margin:0 9px}
+@media(max-width:700px){
+header{padding:16px 5%}
+nav a{margin-left:10px;font-size:12px}
+.logo{font-size:25px}
+.hero{padding:60px 17px}
+.hero p{font-size:15px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tool{padding:17px}
+.section-head h2{font-size:22px}
+.section-head p{font-size:12px}
+}
+@media(max-width:390px){nav a{margin-left:6px;font-size:11px}.grid{gap:8px}.tool{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Kaam<span>zo</span></div>
+<nav>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">✦ FREE ONLINE TOOLS</div>
+<h1>Work Smarter.<br><span>Live Better.</span></h1>
+<p>Powerful everyday tools, all in one place. Simple, fast and free for everyone, everywhere.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Search for a tool..." aria-label="Search tools">
+<button onclick="searchTools()">Search</button>
+</div>
+</section>
+
+<main>
+<section id="tools">
+<div class="section-head">
+<div>
+<h2>Popular Tools</h2>
+<p>Everything you need, just a click away.</p>
+</div>
+</div>
+<div class="grid" id="toolGrid">
+<a class="tool" href="#mortgage" data-name="mortgage home loan calculator">
+<div class="ico">🏠</div><h3>Mortgage Calculator</h3>
+<p>Estimate your monthly home payments.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#salary" data-name="salary paycheck calculator">
+<div class="ico">💰</div><h3>Salary Calculator</h3>
+<p>Understand your earnings and pay.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#discount" data-name="discount sale percentage calculator">
+<div class="ico">％</div><h3>Discount Calculator</h3>
+<p>Find sale prices and savings instantly.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#emi" data-name="emi loan interest calculator">
+<div class="ico">📊</div><h3>EMI & Loan Calculator</h3>
+<p>Calculate monthly loan payments.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#image" data-name="image photo compressor">
+<div class="ico">🖼️</div><h3>Image Compressor</h3>
+<p>Make image files smaller and easier to share.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#pdf" data-name="pdf tools">
+<div class="ico">📄</div><h3>PDF Tools</h3>
+<p>Useful tools for everyday PDF tasks.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#qr" data-name="qr code generator">
+<div class="ico">▦</div><h3>QR Code Generator</h3>
+<p>Create QR codes for links and more.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#currency" data-name="currency converter exchange rate">
+<div class="ico">💱</div><h3>Currency Converter</h3>
+<p>Convert money between currencies.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#percentage" data-name="percentage calculator">
+<div class="ico">％</div><h3>Percentage Calculator</h3>
+<p>Calculate percentages in seconds.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#age" data-name="age birthday calculator">
+<div class="ico">🎂</div><h3>Age Calculator</h3>
+<p>Find your exact age in years and days.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#unit" data-name="unit converter length weight temperature">
+<div class="ico">📏</div><h3>Unit Converter</h3>
+<p>Convert measurements with ease.</p><span class="go">Explore tool →</span></a>
+
+<a class="tool" href="#tip" data-name="tip calculator restaurant">
+<div class="ico">🍽️</div><h3>Tip Calculator</h3>
+<p>Split bills and calculate tips easily.</p><span class="go">Explore tool →</span></a>
+</div>
+</section>
+
+<section class="note" id="about">
+<h2>One Place. Many Possibilities.</h2>
+<p>Kaamzo is being built to make everyday digital tasks easier. Useful tools, a clean experience, and no unnecessary complications.</p>
+</section>
+</main>
+
+<footer>
+<strong>Kaam<span style="color:#55d6be">zo</span></strong>
+<p style="margin:8px 0">Everything You Need, All in One Place.</p>
+<p>© 2026 Kaamzo. All rights reserved.</p>
+<p style="margin-top:12px"><a href="#about">About</a> · <a href="mailto:hello@kaamzo.com">Contact</a></p>
+</footer>
+
+<script>
+function searchTools(){
+const q=document.getElementById('search').value.toLowerCase().trim();
+document.querySelectorAll('.tool').forEach(card=>{
+card.style.display=card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+document.getElementById('search').addEventListener('input',searchTools);
+</script>
+</body>
+</html>
