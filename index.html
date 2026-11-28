@@ -88,7 +88,7 @@ footer a{color:#75ead3;text-decoration:none}
 <div class="tool" data-name="currency converter"><div class="emoji">🌍</div><h3>Currency Converter</h3><p>Convert between world currencies.</p><small>Coming Soon</small></div>
 <a class="tool" href="#percentage" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages, increases and decreases.</p><small>Open Calculator →</small></a>
 <a class="tool" href="#age" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age in years, months and days.</p><small>Open Calculator →</small></a>
-<div class="tool" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert common measurement units.</p><small>Coming Soon</small></div>
+<a class="tool" href="#unit" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert length, weight and temperature units.</p><small>Open Converter →</small></a>
 <a class="tool" href="#tip" data-name="tip calculator"><div class="emoji">💵</div><h3>Tip Calculator</h3><p>Calculate tips and split bills easily.</p><small>Open Calculator →</small></a>
 </div>
 <p id="noResults" style="display:none;text-align:center;color:#718096;margin-top:20px">No tools found. Try another search.</p>
@@ -632,6 +632,148 @@ function calculateTip() {
   document.getElementById("tipPerPerson").textContent = format(perPerson);
   document.getElementById("tipResults").hidden = false;
 }
+</script>
+ <section class="container" id="unit">
+  <div class="calculator">
+    <h2>Unit Converter</h2>
+    <p>Convert length, weight and temperature instantly.</p>
+
+    <div class="fields">
+      <div class="field">
+        <label>Category</label>
+        <select id="unitCategory" onchange="updateUnitOptions()">
+          <option value="length">Length</option>
+          <option value="weight">Weight</option>
+          <option value="temperature">Temperature</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Value</label>
+        <input type="number" id="unitValue" placeholder="Enter value">
+      </div>
+
+      <div class="field">
+        <label>From</label>
+        <select id="unitFrom"></select>
+      </div>
+
+      <div class="field">
+        <label>To</label>
+        <select id="unitTo"></select>
+      </div>
+    </div>
+
+    <button class="calculate" onclick="convertUnit()">Convert</button>
+
+    <div class="results" id="unitResults" hidden>
+      <div class="result">
+        <span>Converted Result</span>
+        <strong id="unitAnswer"></strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const unitOptions = {
+  length: [
+    ["Meters", "m"],
+    ["Kilometers", "km"],
+    ["Centimeters", "cm"],
+    ["Miles", "mi"],
+    ["Feet", "ft"],
+    ["Inches", "in"]
+  ],
+  weight: [
+    ["Kilograms", "kg"],
+    ["Grams", "g"],
+    ["Pounds", "lb"],
+    ["Ounces", "oz"]
+  ],
+  temperature: [
+    ["Celsius", "C"],
+    ["Fahrenheit", "F"],
+    ["Kelvin", "K"]
+  ]
+};
+
+function updateUnitOptions() {
+  const category = document.getElementById("unitCategory").value;
+  const from = document.getElementById("unitFrom");
+  const to = document.getElementById("unitTo");
+
+  from.innerHTML = "";
+  to.innerHTML = "";
+
+  unitOptions[category].forEach((unit, index) => {
+    from.add(new Option(unit[0], unit[1]));
+    to.add(new Option(unit[0], unit[1]));
+  });
+
+  if (category === "length") to.value = "km";
+  if (category === "weight") to.value = "lb";
+  if (category === "temperature") to.value = "F";
+
+  document.getElementById("unitResults").hidden = true;
+}
+
+function convertUnit() {
+  const value = Number(document.getElementById("unitValue").value);
+  const category = document.getElementById("unitCategory").value;
+  const from = document.getElementById("unitFrom").value;
+  const to = document.getElementById("unitTo").value;
+
+  if (document.getElementById("unitValue").value.trim() === "" || !Number.isFinite(value)) {
+    alert("Please enter a valid number.");
+    return;
+  }
+
+  let result;
+
+  if (category === "length") {
+    const factors = {
+      m: 1,
+      km: 1000,
+      cm: 0.01,
+      mi: 1609.344,
+      ft: 0.3048,
+      in: 0.0254
+    };
+    result = value * factors[from] / factors[to];
+  }
+
+  if (category === "weight") {
+    const factors = {
+      kg: 1,
+      g: 0.001,
+      lb: 0.45359237,
+      oz: 0.028349523125
+    };
+    result = value * factors[from] / factors[to];
+  }
+
+  if (category === "temperature") {
+    let celsius;
+
+    if (from === "C") celsius = value;
+    if (from === "F") celsius = (value - 32) * 5 / 9;
+    if (from === "K") celsius = value - 273.15;
+
+    if (to === "C") result = celsius;
+    if (to === "F") result = celsius * 9 / 5 + 32;
+    if (to === "K") result = celsius + 273.15;
+  }
+
+  document.getElementById("unitAnswer").textContent =
+    Number(result.toPrecision(10)).toLocaleString(undefined, {
+      maximumFractionDigits: 8
+    }) + " " + to;
+
+  document.getElementById("unitResults").hidden = false;
+}
+
+updateUnitOptions();
 </script>
 </body>
 </html>
