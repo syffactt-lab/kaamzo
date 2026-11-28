@@ -81,7 +81,7 @@ footer a{color:#75ead3;text-decoration:none}
 </a>
 <div class="tool" data-name="salary calculator"><div class="emoji">💼</div><h3>Salary Calculator</h3><p>Understand your salary and earnings.</p><small>Coming Soon</small></div>
 <a class="tool" href="#discount" data-name="discount calculator"><div class="emoji">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale prices and savings.</p><small>Open Calculator →</small></a>
-<div class="tool" data-name="emi loan calculator"><div class="emoji">💰</div><h3>EMI & Loan Calculator</h3><p>Estimate your monthly loan payments.</p><small>Coming Soon</small></div>
+<a class="tool" href="#emi" data-name="emi loan calculator"><div class="emoji">💰</div><h3>EMI & Loan Calculator</h3><p>Calculate your monthly loan payments.</p><small>Open Calculator →</small></a>
 <div class="tool" data-name="image compressor"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Make image files smaller.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="pdf tools"><div class="emoji">📄</div><h3>PDF Tools</h3><p>Helpful tools for PDF documents.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="qr code generator"><div class="emoji">🔳</div><h3>QR Code Generator</h3><p>Create QR codes easily.</p><small>Coming Soon</small></div>
@@ -278,5 +278,93 @@ document.getElementById('discountButton').addEventListener('click',function(){
  document.getElementById('savedAmount').textContent=format.format(saved);
 });
 </script>
+ 
+<section class="container" id="emi">
+<div class="calculator">
+<h3>💰 EMI & Loan Calculator</h3>
+<p class="intro">Calculate your monthly loan installment instantly.</p>
+
+<div class="fields">
+<div class="field">
+<label for="emiCurrency">Currency</label>
+<select id="emiCurrency">
+<option value="USD">USD ($)</option>
+<option value="CAD">CAD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AUD">AUD ($)</option>
+<option value="INR">INR (₹)</option>
+</select>
+</div>
+<div class="field">
+<label for="emiAmount">Loan Amount</label>
+<input type="number" id="emiAmount" min="0" step="any" placeholder="Enter loan amount">
+</div>
+<div class="field">
+<label for="emiRate">Annual Interest Rate (%)</label>
+<input type="number" id="emiRate" min="0" max="100" step="any" placeholder="Enter interest rate">
+</div>
+<div class="field">
+<label for="emiYears">Loan Term (Years)</label>
+<input type="number" id="emiYears" min="1" max="50" step="1" placeholder="Enter years">
+</div>
+</div>
+
+<button class="calculate" id="emiButton">Calculate EMI</button>
+
+<div class="results" aria-live="polite">
+<div class="result"><span>Monthly EMI</span><strong id="emiMonthly">—</strong></div>
+<div class="result"><span>Total Payment</span><strong id="emiTotal">—</strong></div>
+<div class="result"><span>Total Interest</span><strong id="emiInterest">—</strong></div>
+</div>
+<p id="emiError" role="alert" style="color:#c0392b;margin-top:12px"></p>
+</div>
+</section>
+
+<script>
+document.getElementById('emiButton').addEventListener('click',function(){
+ const amountInput=document.getElementById('emiAmount').value;
+ const rateInput=document.getElementById('emiRate').value;
+ const yearsInput=document.getElementById('emiYears').value;
+ const amount=Number(amountInput);
+ const rate=Number(rateInput);
+ const years=Number(yearsInput);
+ const currency=document.getElementById('emiCurrency').value;
+ const error=document.getElementById('emiError');
+
+ error.textContent='';
+
+ if(amountInput==='' || rateInput==='' || yearsInput==='' ||
+ !Number.isFinite(amount) || amount<=0 ||
+ !Number.isFinite(rate) || rate<0 || rate>100 ||
+ !Number.isInteger(years) || years<1 || years>50){
+ error.textContent='Please enter valid loan details.';
+ return;
+ }
+
+ const months=years*12;
+ const r=rate/1200;
+ let monthly;
+
+ if(r===0){
+ monthly=amount/months;
+ }else{
+ const factor=Math.pow(1+r,months);
+ monthly=amount*r*factor/(factor-1);
+ }
+
+ const total=monthly*months;
+ const interest=total-amount;
+ const format=new Intl.NumberFormat('en',{
+ style:'currency',
+ currency:currency,
+ maximumFractionDigits:2
+ });
+
+ document.getElementById('emiMonthly').textContent=format.format(monthly);
+ document.getElementById('emiTotal').textContent=format.format(total);
+ document.getElementById('emiInterest').textContent=format.format(interest);
+});
+</script>
+
 </body>
 </html>
