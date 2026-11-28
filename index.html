@@ -89,7 +89,7 @@ footer a{color:#75ead3;text-decoration:none}
 <a class="tool" href="#percentage" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages, increases and decreases.</p><small>Open Calculator →</small></a>
 <a class="tool" href="#age" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age in years, months and days.</p><small>Open Calculator →</small></a>
 <div class="tool" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert common measurement units.</p><small>Coming Soon</small></div>
-<div class="tool" data-name="tip calculator"><div class="emoji">🍽️</div><h3>Tip Calculator</h3><p>Calculate tips and split bills.</p><small>Coming Soon</small></div>
+<a class="tool" href="#tip" data-name="tip calculator"><div class="emoji">💵</div><h3>Tip Calculator</h3><p>Calculate tips and split bills easily.</p><small>Open Calculator →</small></a>
 </div>
 <p id="noResults" style="display:none;text-align:center;color:#718096;margin-top:20px">No tools found. Try another search.</p>
 </section>
@@ -555,6 +555,83 @@ document.getElementById('ageButton').addEventListener('click',function(){
  document.getElementById('ageDays').textContent=days;
 });
 </script>
+<section class="container" id="tip">
+  <div class="calculator">
+    <h2>Tip Calculator</h2>
+    <p>Calculate your tip and split the bill easily.</p>
 
+    <div class="fields">
+      <div class="field">
+        <label>Bill Amount</label>
+        <input type="number" id="tipBill" placeholder="Enter bill amount" min="0">
+      </div>
+
+      <div class="field">
+        <label>Tip Percentage (%)</label>
+        <input type="number" id="tipPercent" value="10" min="0">
+      </div>
+
+      <div class="field">
+        <label>Number of People</label>
+        <input type="number" id="tipPeople" value="1" min="1">
+      </div>
+
+      <div class="field">
+        <label>Currency</label>
+        <select id="tipCurrency">
+          <option value="$">USD ($)</option>
+          <option value="C$">CAD (C$)</option>
+          <option value="£">GBP (£)</option>
+          <option value="A$">AUD (A$)</option>
+          <option value="₹">INR (₹)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calculate" onclick="calculateTip()">Calculate Tip</button>
+
+    <div class="results" id="tipResults" hidden>
+      <div class="result">
+        <span>Tip Amount</span>
+        <strong id="tipAmount"></strong>
+      </div>
+      <div class="result">
+        <span>Total Bill</span>
+        <strong id="tipTotal"></strong>
+      </div>
+      <div class="result">
+        <span>Per Person</span>
+        <strong id="tipPerPerson"></strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function calculateTip() {
+  const bill = Number(document.getElementById("tipBill").value);
+  const percent = Number(document.getElementById("tipPercent").value);
+  const people = Number(document.getElementById("tipPeople").value);
+  const currency = document.getElementById("tipCurrency").value;
+
+  if (!Number.isFinite(bill) || bill <= 0 ||
+      !Number.isFinite(percent) || percent < 0 ||
+      !Number.isInteger(people) || people < 1) {
+    alert("Please enter valid bill, tip percentage and number of people.");
+    return;
+  }
+
+  const tip = bill * percent / 100;
+  const total = bill + tip;
+  const perPerson = total / people;
+
+  const format = value => currency + value.toFixed(2);
+
+  document.getElementById("tipAmount").textContent = format(tip);
+  document.getElementById("tipTotal").textContent = format(total);
+  document.getElementById("tipPerPerson").textContent = format(perPerson);
+  document.getElementById("tipResults").hidden = false;
+}
+</script>
 </body>
 </html>
