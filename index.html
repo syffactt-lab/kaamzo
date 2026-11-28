@@ -212,4 +212,71 @@ document.getElementById('calculate').addEventListener('click',calculateMortgage)
 calculateMortgage();
 </script>
 </body>
+ 
+<section class="container" id="discount">
+<div class="calculator">
+<h3>🏷️ Discount Calculator</h3>
+<p class="intro">Calculate your discount and savings instantly.</p>
+
+<div class="fields">
+<div class="field">
+<label for="originalPrice">Original Price</label>
+<input type="number" id="originalPrice" min="0" step="any" placeholder="Enter price">
+</div>
+<div class="field">
+<label for="discountPercent">Discount (%)</label>
+<input type="number" id="discountPercent" min="0" max="100" step="any" placeholder="Enter discount">
+</div>
+<div class="field">
+<label for="discountCurrency">Currency</label>
+<select id="discountCurrency">
+<option value="USD">USD ($)</option>
+<option value="CAD">CAD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AUD">AUD ($)</option>
+<option value="INR">INR (₹)</option>
+</select>
+</div>
+</div>
+
+<button class="calculate" id="discountButton">Calculate Discount</button>
+
+<div class="results" aria-live="polite">
+<div class="result"><span>Final Price</span><strong id="finalPrice">—</strong></div>
+<div class="result"><span>You Save</span><strong id="savedAmount">—</strong></div>
+</div>
+<p id="discountError" role="alert" style="color:#c0392b;margin-top:12px"></p>
+</div>
+</section>
+
+<script>
+document.getElementById('discountButton').addEventListener('click',function(){
+ const price=Number(document.getElementById('originalPrice').value);
+ const percent=Number(document.getElementById('discountPercent').value);
+ const currency=document.getElementById('discountCurrency').value;
+ const error=document.getElementById('discountError');
+
+ error.textContent='';
+
+ if(document.getElementById('originalPrice').value==='' ||
+ document.getElementById('discountPercent').value==='' ||
+ !Number.isFinite(price) || price<=0 ||
+ !Number.isFinite(percent) || percent<0 || percent>100){
+ error.textContent='Please enter a valid price and discount between 0 and 100.';
+ return;
+ }
+
+ const saved=price*percent/100;
+ const final=price-saved;
+ const format=new Intl.NumberFormat('en',{
+ style:'currency',
+ currency:currency,
+ maximumFractionDigits:2
+ });
+
+ document.getElementById('finalPrice').textContent=format.format(final);
+ document.getElementById('savedAmount').textContent=format.format(saved);
+});
+</script>
+</body>
 </html>
