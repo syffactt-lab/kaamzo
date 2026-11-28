@@ -86,7 +86,7 @@ footer a{color:#75ead3;text-decoration:none}
 <div class="tool" data-name="pdf tools"><div class="emoji">📄</div><h3>PDF Tools</h3><p>Helpful tools for PDF documents.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="qr code generator"><div class="emoji">🔳</div><h3>QR Code Generator</h3><p>Create QR codes easily.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="currency converter"><div class="emoji">🌍</div><h3>Currency Converter</h3><p>Convert between world currencies.</p><small>Coming Soon</small></div>
-<div class="tool" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages in seconds.</p><small>Coming Soon</small></div>
+<a class="tool" href="#percentage" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages, increases and decreases.</p><small>Open Calculator →</small></a>
 <div class="tool" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert common measurement units.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="tip calculator"><div class="emoji">🍽️</div><h3>Tip Calculator</h3><p>Calculate tips and split bills.</p><small>Coming Soon</small></div>
@@ -363,6 +363,99 @@ document.getElementById('emiButton').addEventListener('click',function(){
  document.getElementById('emiMonthly').textContent=format.format(monthly);
  document.getElementById('emiTotal').textContent=format.format(total);
  document.getElementById('emiInterest').textContent=format.format(interest);
+});
+</script>
+
+<section class="container" id="percentage">
+<div class="calculator">
+<h3>％ Percentage Calculator</h3>
+<p class="intro">Calculate percentages, increases and decreases easily.</p>
+
+<div class="field">
+<label for="percentType">Choose Calculation</label>
+<select id="percentType">
+<option value="of">What is X% of Y?</option>
+<option value="increase">Percentage Increase</option>
+<option value="decrease">Percentage Decrease</option>
+<option value="change">Percentage Change</option>
+</select>
+</div>
+
+<div class="fields" style="margin-top:16px">
+<div class="field">
+<label for="percentFirst" id="firstLabel">Percentage (%)</label>
+<input type="number" id="percentFirst" step="any" placeholder="Enter value">
+</div>
+<div class="field">
+<label for="percentSecond" id="secondLabel">Number</label>
+<input type="number" id="percentSecond" step="any" placeholder="Enter value">
+</div>
+</div>
+
+<button class="calculate" id="percentButton">Calculate</button>
+
+<div class="results">
+<div class="result">
+<span>Result</span>
+<strong id="percentResult">—</strong>
+</div>
+<div class="result">
+<span>Percentage</span>
+<strong id="percentExtra">—</strong>
+</div>
+</div>
+<p id="percentError" role="alert" style="color:#c0392b;margin-top:12px"></p>
+</div>
+</section>
+
+<script>
+const typeSelect=document.getElementById('percentType');
+const firstLabel=document.getElementById('firstLabel');
+const secondLabel=document.getElementById('secondLabel');
+
+typeSelect.addEventListener('change',function(){
+ const type=this.value;
+ firstLabel.textContent=type==='of'?'Percentage (%)':type==='change'?'Old Value':'Original Value';
+ secondLabel.textContent=type==='of'?'Number':'New Value';
+});
+
+document.getElementById('percentButton').addEventListener('click',function(){
+ const type=typeSelect.value;
+ const aInput=document.getElementById('percentFirst').value;
+ const bInput=document.getElementById('percentSecond').value;
+ const a=Number(aInput);
+ const b=Number(bInput);
+ const error=document.getElementById('percentError');
+ error.textContent='';
+
+ if(aInput==='' || bInput==='' || !Number.isFinite(a) || !Number.isFinite(b)){
+ error.textContent='Please enter both valid numbers.';
+ return;
+ }
+
+ let result,extra;
+
+ if(type==='of'){
+ result=a*b/100;
+ extra=a+'% of '+b;
+ }else if(type==='increase'){
+ result=a+(a*b/100);
+ extra=b+'% increase';
+ }else if(type==='decrease'){
+ result=a-(a*b/100);
+ extra=b+'% decrease';
+ }else{
+ if(a===0){
+ error.textContent='Old value cannot be zero.';
+ return;
+ }
+ result=b-a;
+ extra=((b-a)/Math.abs(a)*100).toFixed(2)+'% change';
+ }
+
+ document.getElementById('percentResult').textContent=
+ result.toLocaleString('en',{maximumFractionDigits:4});
+ document.getElementById('percentExtra').textContent=extra;
 });
 </script>
 
