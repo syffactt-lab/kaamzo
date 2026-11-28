@@ -87,7 +87,7 @@ footer a{color:#75ead3;text-decoration:none}
 <div class="tool" data-name="qr code generator"><div class="emoji">🔳</div><h3>QR Code Generator</h3><p>Create QR codes easily.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="currency converter"><div class="emoji">🌍</div><h3>Currency Converter</h3><p>Convert between world currencies.</p><small>Coming Soon</small></div>
 <a class="tool" href="#percentage" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages, increases and decreases.</p><small>Open Calculator →</small></a>
-<div class="tool" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age.</p><small>Coming Soon</small></div>
+<a class="tool" href="#age" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age in years, months and days.</p><small>Open Calculator →</small></a>
 <div class="tool" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert common measurement units.</p><small>Coming Soon</small></div>
 <div class="tool" data-name="tip calculator"><div class="emoji">🍽️</div><h3>Tip Calculator</h3><p>Calculate tips and split bills.</p><small>Coming Soon</small></div>
 </div>
@@ -456,6 +456,103 @@ document.getElementById('percentButton').addEventListener('click',function(){
  document.getElementById('percentResult').textContent=
  result.toLocaleString('en',{maximumFractionDigits:4});
  document.getElementById('percentExtra').textContent=extra;
+});
+</script>
+
+<section class="container" id="age">
+<div class="calculator">
+<h3>🎂 Age Calculator</h3>
+<p class="intro">Find your exact age in years, months and days.</p>
+
+<div class="fields">
+<div class="field">
+<label for="birthDate">Date of Birth</label>
+<input type="date" id="birthDate">
+</div>
+<div class="field">
+<label for="ageAtDate">Calculate Age On</label>
+<input type="date" id="ageAtDate">
+</div>
+</div>
+
+<button class="calculate" id="ageButton">Calculate My Age</button>
+
+<div class="results">
+<div class="result"><span>Years</span><strong id="ageYears">—</strong></div>
+<div class="result"><span>Months</span><strong id="ageMonths">—</strong></div>
+<div class="result"><span>Days</span><strong id="ageDays">—</strong></div>
+</div>
+<p id="ageError" role="alert" style="color:#c0392b;margin-top:12px"></p>
+</div>
+</section>
+
+<script>
+function dateParts(value){
+ const parts=value.split('-').map(Number);
+ return new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+}
+
+const today=new Date();
+const todayString=[
+ today.getFullYear(),
+ String(today.getMonth()+1).padStart(2,'0'),
+ String(today.getDate()).padStart(2,'0')
+].join('-');
+
+document.getElementById('ageAtDate').value=todayString;
+document.getElementById('birthDate').max=todayString;
+document.getElementById('ageAtDate').min='0001-01-01';
+
+document.getElementById('ageButton').addEventListener('click',function(){
+ const birth=document.getElementById('birthDate').value;
+ const end=document.getElementById('ageAtDate').value;
+ const error=document.getElementById('ageError');
+ error.textContent='';
+
+ if(!birth || !end){
+  error.textContent='Please select both dates.';
+  return;
+ }
+
+ const b=dateParts(birth);
+ const e=dateParts(end);
+
+ if(birth!==[
+ b.getUTCFullYear(),
+ String(b.getUTCMonth()+1).padStart(2,'0'),
+ String(b.getUTCDate()).padStart(2,'0')
+ ].join('-') || end!==[
+ e.getUTCFullYear(),
+ String(e.getUTCMonth()+1).padStart(2,'0'),
+ String(e.getUTCDate()).padStart(2,'0')
+ ].join('-')){
+  error.textContent='Please enter valid dates.';
+  return;
+ }
+
+ if(e<b){
+  error.textContent='Calculation date cannot be before birth date.';
+  return;
+ }
+
+ let years=e.getUTCFullYear()-b.getUTCFullYear();
+ let months=e.getUTCMonth()-b.getUTCMonth();
+ let days=e.getUTCDate()-b.getUTCDate();
+
+ if(days<0){
+  months--;
+  const previousMonth=new Date(Date.UTC(e.getUTCFullYear(),e.getUTCMonth(),0));
+  days+=previousMonth.getUTCDate();
+ }
+
+ if(months<0){
+  years--;
+  months+=12;
+ }
+
+ document.getElementById('ageYears').textContent=years;
+ document.getElementById('ageMonths').textContent=months;
+ document.getElementById('ageDays').textContent=days;
 });
 </script>
 
