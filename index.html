@@ -79,7 +79,7 @@ footer a{color:#75ead3;text-decoration:none}
 <div class="emoji">🏠</div><h3>Mortgage Calculator</h3>
 <p>Estimate your monthly home loan payment.</p><small>Try it free →</small>
 </a>
-<div class="tool" data-name="salary calculator"><div class="emoji">💼</div><h3>Salary Calculator</h3><p>Understand your salary and earnings.</p><small>Coming Soon</small></div>
+<a class="tool" href="#salary" data-name="salary calculator"><div class="emoji">💼</div><h3>Salary Calculator</h3><p>Calculate take-home salary after deductions.</p><small>Open Calculator →</small></a>
 <a class="tool" href="#discount" data-name="discount calculator"><div class="emoji">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale prices and savings.</p><small>Open Calculator →</small></a>
 <a class="tool" href="#emi" data-name="emi loan calculator"><div class="emoji">💰</div><h3>EMI & Loan Calculator</h3><p>Calculate your monthly loan payments.</p><small>Open Calculator →</small></a>
 <div class="tool" data-name="image compressor"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Make image files smaller.</p><small>Coming Soon</small></div>
@@ -774,6 +774,113 @@ function convertUnit() {
 }
 
 updateUnitOptions();
+</script>
+ <section class="container" id="salary">
+  <div class="calculator">
+    <h2>Salary Calculator</h2>
+    <p>Estimate your take-home salary after deductions.</p>
+
+    <div class="fields">
+      <div class="field">
+        <label>Salary Period</label>
+        <select id="salaryPeriod">
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Currency</label>
+        <select id="salaryCurrency">
+          <option value="$">USD ($)</option>
+          <option value="C$">CAD (C$)</option>
+          <option value="£">GBP (£)</option>
+          <option value="A$">AUD (A$)</option>
+          <option value="₹">INR (₹)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Gross Salary</label>
+        <input type="number" id="grossSalary" min="0" placeholder="Enter salary">
+      </div>
+
+      <div class="field">
+        <label>Tax Deduction (%)</label>
+        <input type="number" id="salaryTax" min="0" max="100" value="10">
+      </div>
+
+      <div class="field">
+        <label>Other Deductions</label>
+        <input type="number" id="salaryOther" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="calculate" onclick="calculateSalary()">Calculate Salary</button>
+
+    <div class="results" id="salaryResults" hidden>
+      <div class="result">
+        <span>Tax Amount</span>
+        <strong id="salaryTaxAmount"></strong>
+      </div>
+      <div class="result">
+        <span>Other Deductions</span>
+        <strong id="salaryOtherAmount"></strong>
+      </div>
+      <div class="result">
+        <span>Take-Home Salary</span>
+        <strong id="salaryNet"></strong>
+      </div>
+      <div class="result">
+        <span>Yearly Take-Home</span>
+        <strong id="salaryYearly"></strong>
+      </div>
+    </div>
+    <p class="intro">This is an estimate, not an official tax calculation. Actual taxes depend on your country and tax rules.</p>
+  </div>
+</section>
+
+<script>
+function calculateSalary() {
+  const gross = Number(document.getElementById("grossSalary").value);
+  const taxRate = Number(document.getElementById("salaryTax").value);
+  const other = Number(document.getElementById("salaryOther").value);
+  const period = document.getElementById("salaryPeriod").value;
+  const currency = document.getElementById("salaryCurrency").value;
+
+  if (
+    document.getElementById("grossSalary").value.trim() === "" ||
+    !Number.isFinite(gross) || gross <= 0 ||
+    !Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100 ||
+    !Number.isFinite(other) || other < 0 ||
+    other > gross
+  ) {
+    alert("Please enter valid salary and deduction amounts.");
+    return;
+  }
+
+  const tax = gross * taxRate / 100;
+  const net = gross - tax - other;
+
+  if (net < 0) {
+    alert("Total deductions cannot exceed salary.");
+    return;
+  }
+
+  const yearlyNet = period === "monthly" ? net * 12 : net;
+
+  const format = value => currency + value.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  document.getElementById("salaryTaxAmount").textContent = format(tax);
+  document.getElementById("salaryOtherAmount").textContent = format(other);
+  document.getElementById("salaryNet").textContent = format(net);
+  document.getElementById("salaryYearly").textContent = format(yearlyNet);
+
+  document.getElementById("salaryResults").hidden = false;
+}
 </script>
 </body>
 </html>
