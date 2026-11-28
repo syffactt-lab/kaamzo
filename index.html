@@ -4,58 +4,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kaamzo offers free online calculators, converters, PDF tools and everyday utilities. Simple, fast and free.">
+<meta name="description" content="Kaamzo offers free online calculators and everyday tools. Simple, fast and useful tools for everyone.">
 <meta name="theme-color" content="#101b32">
-<title>Kaamzo – Free Online Tools for Everyone</title>
+<title>Kaamzo - Free Online Tools</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:#f5f7fb;color:#17243a;line-height:1.6}
-header{background:#101b32;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:29px;font-weight:850;letter-spacing:-1px;color:white}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#17233b;line-height:1.6}
+header{background:#101b32;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:800;color:white;text-decoration:none}
 .logo span{color:#55d6be}
-nav a{color:#dce5f3;text-decoration:none;margin-left:22px;font-size:14px}
-.hero{background:linear-gradient(135deg,#101b32,#19395b);color:white;text-align:center;padding:75px 20px 85px}
-.tag{display:inline-block;background:#174d51;color:#75ead5;border:1px solid #327d79;padding:6px 15px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
-.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.12;margin:22px auto 15px;max-width:800px;letter-spacing:-2px}
-.hero h1 span{color:#55d6be}
-.hero p{color:#d1dceb;font-size:17px;max-width:570px;margin:0 auto 28px}
-.search{display:flex;max-width:580px;margin:auto;background:white;padding:7px;border-radius:12px;box-shadow:0 12px 35px #0003}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:15px;color:#17243a}
-.search button{background:#20b99e;color:#092c30;border:0;border-radius:8px;padding:0 22px;font-weight:bold;cursor:pointer}
-main{max-width:1120px;margin:auto;padding:48px 20px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:12px}
-.section-head h2{font-size:27px;letter-spacing:-.7px}
-.section-head p{color:#758196;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.tool{background:white;border:1px solid #e7ebf2;border-radius:15px;padding:23px;text-decoration:none;color:#17243a;transition:.2s;box-shadow:0 3px 12px #182b4510}
-.tool:hover{transform:translateY(-4px);border-color:#55cbb5;box-shadow:0 12px 28px #182b4518}
-.tool .ico{font-size:27px;margin-bottom:10px}
-.tool h3{font-size:16px;margin-bottom:5px}
-.tool p{font-size:13px;color:#788397}
-.tool .go{display:block;color:#159b86;font-size:13px;font-weight:bold;margin-top:13px}
-.note{margin-top:42px;background:#e8f7f4;border:1px solid #ccece5;border-radius:15px;padding:26px;text-align:center}
-.note h2{font-size:22px;margin-bottom:7px}
-.note p{color:#536b70;font-size:14px}
-footer{background:#101b32;color:#c5d0df;text-align:center;padding:30px 15px;font-size:13px}
-footer strong{color:white;font-size:20px}
-footer a{color:#8ee5d5;text-decoration:none;margin:0 9px}
-@media(max-width:700px){
-header{padding:16px 5%}
-nav a{margin-left:10px;font-size:12px}
-.logo{font-size:25px}
-.hero{padding:60px 17px}
-.hero p{font-size:15px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tool{padding:17px}
-.section-head h2{font-size:22px}
-.section-head p{font-size:12px}
-}
-@media(max-width:390px){nav a{margin-left:6px;font-size:11px}.grid{gap:8px}.tool{padding:13px}}
+nav a{color:#dce5f3;text-decoration:none;margin-left:22px;font-weight:600}
+.hero{background:linear-gradient(135deg,#101b32,#1b3458);color:white;text-align:center;padding:65px 18px 55px}
+.tag{display:inline-block;background:#24445d;color:#75ead3;padding:6px 14px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.15;margin:20px 0 14px}
+.hero p{color:#d4deeb;max-width:600px;margin:auto}
+.search{margin:28px auto 0;max-width:500px}
+.search input{width:100%;padding:15px 18px;border:0;border-radius:10px;font-size:16px;outline:none}
+.container{max-width:1100px;margin:auto;padding:45px 18px}
+.section-title{text-align:center;font-size:29px;margin-bottom:8px}
+.section-sub{text-align:center;color:#718096;margin-bottom:28px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.tool{background:white;border:1px solid #e5eaf2;border-radius:14px;padding:22px;text-decoration:none;color:#17233b;box-shadow:0 4px 15px #14213b08;transition:.2s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 8px 22px #14213b15}
+.tool .emoji{font-size:28px}
+.tool h3{margin:10px 0 4px;font-size:18px}
+.tool p{font-size:14px;color:#718096}
+.tool small{display:inline-block;margin-top:10px;color:#159b83;font-weight:bold}
+.calculator{background:white;border:1px solid #e5eaf2;border-radius:16px;padding:25px;max-width:720px;margin:28px auto;box-shadow:0 8px 25px #14213b0b}
+.calculator h3{font-size:23px;margin-bottom:5px}
+.calculator .intro{color:#718096;font-size:14px;margin-bottom:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #d9e0ea;border-radius:8px;font-size:16px;background:white;color:#17233b}
+.calculate{width:100%;padding:14px;background:#159b83;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:20px;cursor:pointer}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.result{background:#f0faf8;padding:16px;border-radius:10px}
+.result span{display:block;color:#60756f;font-size:13px}
+.result strong{font-size:21px;color:#087d69;overflow-wrap:anywhere}
+.note{font-size:12px;color:#718096;margin-top:14px}
+.about{background:white;border-radius:15px;padding:28px;text-align:center}
+.about p{color:#718096;max-width:700px;margin:10px auto}
+footer{background:#101b32;color:#dce5f3;text-align:center;padding:28px 15px;font-size:14px}
+footer a{color:#75ead3;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:550px){header{padding:15px 5%}nav a{margin-left:12px;font-size:14px}.hero{padding:48px 16px}.fields{grid-template-columns:1fr}.calculator{padding:19px}.results{grid-template-columns:1fr 1fr}.result strong{font-size:17px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">Kaam<span>zo</span></div>
+<a class="logo" href="#">Kaam<span>zo</span></a>
 <nav>
 <a href="#tools">Tools</a>
 <a href="#about">About</a>
@@ -63,95 +61,155 @@ nav a{margin-left:10px;font-size:12px}
 </header>
 
 <section class="hero">
-<div class="tag">✦ FREE ONLINE TOOLS</div>
-<h1>Work Smarter.<br><span>Live Better.</span></h1>
+<div class="tag">FREE ONLINE TOOLS</div>
+<h1>Work Smarter.<br>Live Better.</h1>
 <p>Powerful everyday tools, all in one place. Simple, fast and free for everyone, everywhere.</p>
 <div class="search">
-<input id="search" type="search" placeholder="Search for a tool..." aria-label="Search tools">
-<button onclick="searchTools()">Search</button>
+<input type="search" id="search" placeholder="Search for a tool...">
 </div>
 </section>
 
 <main>
-<section id="tools">
-<div class="section-head">
-<div>
-<h2>Popular Tools</h2>
-<p>Everything you need, just a click away.</p>
+<section class="container" id="tools">
+<h2 class="section-title">Explore Our Tools</h2>
+<p class="section-sub">Useful tools to make everyday tasks easier.</p>
+
+<div class="tools" id="toolList">
+<a class="tool" href="#mortgage" data-name="mortgage calculator">
+<div class="emoji">🏠</div><h3>Mortgage Calculator</h3>
+<p>Estimate your monthly home loan payment.</p><small>Try it free →</small>
+</a>
+<div class="tool" data-name="salary calculator"><div class="emoji">💼</div><h3>Salary Calculator</h3><p>Understand your salary and earnings.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="discount calculator"><div class="emoji">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale prices and savings.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="emi loan calculator"><div class="emoji">💰</div><h3>EMI & Loan Calculator</h3><p>Estimate your monthly loan payments.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="image compressor"><div class="emoji">🖼️</div><h3>Image Compressor</h3><p>Make image files smaller.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="pdf tools"><div class="emoji">📄</div><h3>PDF Tools</h3><p>Helpful tools for PDF documents.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="qr code generator"><div class="emoji">🔳</div><h3>QR Code Generator</h3><p>Create QR codes easily.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="currency converter"><div class="emoji">🌍</div><h3>Currency Converter</h3><p>Convert between world currencies.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Calculate percentages in seconds.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="age calculator"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your exact age.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="unit converter"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert common measurement units.</p><small>Coming Soon</small></div>
+<div class="tool" data-name="tip calculator"><div class="emoji">🍽️</div><h3>Tip Calculator</h3><p>Calculate tips and split bills.</p><small>Coming Soon</small></div>
+</div>
+<p id="noResults" style="display:none;text-align:center;color:#718096;margin-top:20px">No tools found. Try another search.</p>
+</section>
+
+<section class="container" id="mortgage">
+<div class="calculator">
+<h3>🏠 Mortgage Calculator</h3>
+<p class="intro">Estimate your monthly home loan payment.</p>
+
+<div class="fields">
+<div class="field">
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="USD">USD ($)</option>
+<option value="CAD">CAD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AUD">AUD ($)</option>
+<option value="INR">INR (₹)</option>
+</select>
+</div>
+<div class="field">
+<label for="loan">Loan Amount</label>
+<input id="loan" type="number" min="0" step="any" value="300000">
+</div>
+<div class="field">
+<label for="rate">Annual Interest Rate (%)</label>
+<input id="rate" type="number" min="0" max="100" step="any" value="6.5">
+</div>
+<div class="field">
+<label for="years">Loan Term (Years)</label>
+<input id="years" type="number" min="1" max="50" step="1" value="30">
 </div>
 </div>
-<div class="grid" id="toolGrid">
-<a class="tool" href="#mortgage" data-name="mortgage home loan calculator">
-<div class="ico">🏠</div><h3>Mortgage Calculator</h3>
-<p>Estimate your monthly home payments.</p><span class="go">Explore tool →</span></a>
 
-<a class="tool" href="#salary" data-name="salary paycheck calculator">
-<div class="ico">💰</div><h3>Salary Calculator</h3>
-<p>Understand your earnings and pay.</p><span class="go">Explore tool →</span></a>
+<button class="calculate" id="calculate">Calculate Monthly Payment</button>
 
-<a class="tool" href="#discount" data-name="discount sale percentage calculator">
-<div class="ico">％</div><h3>Discount Calculator</h3>
-<p>Find sale prices and savings instantly.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#emi" data-name="emi loan interest calculator">
-<div class="ico">📊</div><h3>EMI & Loan Calculator</h3>
-<p>Calculate monthly loan payments.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#image" data-name="image photo compressor">
-<div class="ico">🖼️</div><h3>Image Compressor</h3>
-<p>Make image files smaller and easier to share.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#pdf" data-name="pdf tools">
-<div class="ico">📄</div><h3>PDF Tools</h3>
-<p>Useful tools for everyday PDF tasks.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#qr" data-name="qr code generator">
-<div class="ico">▦</div><h3>QR Code Generator</h3>
-<p>Create QR codes for links and more.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#currency" data-name="currency converter exchange rate">
-<div class="ico">💱</div><h3>Currency Converter</h3>
-<p>Convert money between currencies.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#percentage" data-name="percentage calculator">
-<div class="ico">％</div><h3>Percentage Calculator</h3>
-<p>Calculate percentages in seconds.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#age" data-name="age birthday calculator">
-<div class="ico">🎂</div><h3>Age Calculator</h3>
-<p>Find your exact age in years and days.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#unit" data-name="unit converter length weight temperature">
-<div class="ico">📏</div><h3>Unit Converter</h3>
-<p>Convert measurements with ease.</p><span class="go">Explore tool →</span></a>
-
-<a class="tool" href="#tip" data-name="tip calculator restaurant">
-<div class="ico">🍽️</div><h3>Tip Calculator</h3>
-<p>Split bills and calculate tips easily.</p><span class="go">Explore tool →</span></a>
+<div class="results" aria-live="polite">
+<div class="result"><span>Monthly Payment</span><strong id="monthly">—</strong></div>
+<div class="result"><span>Total Payment</span><strong id="total">—</strong></div>
+<div class="result"><span>Total Interest</span><strong id="interest">—</strong></div>
+<div class="result"><span>Number of Payments</span><strong id="payments">—</strong></div>
+</div>
+<p class="note">Estimate only. This calculation excludes property taxes, home insurance, fees and other costs. Actual lender payments may differ.</p>
+<p id="error" role="alert" style="color:#c0392b;margin-top:12px"></p>
 </div>
 </section>
 
-<section class="note" id="about">
-<h2>One Place. Many Possibilities.</h2>
-<p>Kaamzo is being built to make everyday digital tasks easier. Useful tools, a clean experience, and no unnecessary complications.</p>
+<section class="container" id="about">
+<div class="about">
+<h2>About Kaamzo</h2>
+<p>Kaamzo is built to make everyday digital tasks easier. Our goal is to bring simple, useful and free online tools together in one convenient place.</p>
+<p>Work smarter. Live better.</p>
+</div>
 </section>
 </main>
 
 <footer>
-<strong>Kaam<span style="color:#55d6be">zo</span></strong>
-<p style="margin:8px 0">Everything You Need, All in One Place.</p>
 <p>© 2026 Kaamzo. All rights reserved.</p>
-<p style="margin-top:12px"><a href="#about">About</a> · <a href="mailto:hello@kaamzo.com">Contact</a></p>
+<p>Everything You Need, All in One Place.</p>
 </footer>
 
 <script>
-function searchTools(){
-const q=document.getElementById('search').value.toLowerCase().trim();
-document.querySelectorAll('.tool').forEach(card=>{
-card.style.display=card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q)?'block':'none';
+const search = document.getElementById('search');
+const cards = document.querySelectorAll('.tool');
+const noResults = document.getElementById('noResults');
+
+search.addEventListener('input', function(){
+ const term = this.value.toLowerCase().trim();
+ let visible = 0;
+ cards.forEach(card=>{
+  const match = card.dataset.name.includes(term);
+  card.hidden = !match;
+  if(match) visible++;
+ });
+ noResults.style.display = visible ? 'none' : 'block';
 });
+
+function calculateMortgage(){
+ const amount = Number(document.getElementById('loan').value);
+ const annualRate = Number(document.getElementById('rate').value);
+ const years = Number(document.getElementById('years').value);
+ const currency = document.getElementById('currency').value;
+ const error = document.getElementById('error');
+
+ error.textContent = '';
+
+ if(!Number.isFinite(amount) || amount <= 0 ||
+    !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100 ||
+    !Number.isInteger(years) || years < 1 || years > 50){
+  error.textContent = 'Please enter a valid loan amount, interest rate and loan term.';
+  return;
+ }
+
+ const months = years * 12;
+ const monthlyRate = annualRate / 100 / 12;
+ let monthly;
+
+ if(monthlyRate === 0){
+  monthly = amount / months;
+ }else{
+  const factor = Math.pow(1 + monthlyRate, months);
+  monthly = amount * monthlyRate * factor / (factor - 1);
+ }
+
+ const total = monthly * months;
+ const interest = total - amount;
+ const formatter = new Intl.NumberFormat('en', {
+  style:'currency',
+  currency:currency,
+  maximumFractionDigits:2
+ });
+
+ document.getElementById('monthly').textContent = formatter.format(monthly);
+ document.getElementById('total').textContent = formatter.format(total);
+ document.getElementById('interest').textContent = formatter.format(interest);
+ document.getElementById('payments').textContent = months.toLocaleString('en');
 }
-document.getElementById('search').addEventListener('input',searchTools);
+
+document.getElementById('calculate').addEventListener('click',calculateMortgage);
+calculateMortgage();
 </script>
 </body>
 </html>
